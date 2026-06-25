@@ -1,0 +1,52 @@
+[project]
+name = "mortgage-amortisation-calculator"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "altair>=6.2.2",
+    "duckdb>=1.5.4",
+    "ipykernel>=7.3.0",
+    "pandas>=3.0.3",
+    "pre-commit>=4.6.0",
+    "ruff>=0.15.19",
+]
+[tool.ruff]
+# Target the specific Python version your project uses
+target-version = "py312"
+
+# 1. FORCE include notebooks and clear out default folder ignores
+include = ["*.py", "*.pyi", "*.ipynb"]
+extend-include = ["*.ipynb"]
+
+# 2. Prevent Ruff from accidentally ignoring notebooks via hidden settings
+exclude = [
+    ".sandbox",
+    ".venv",
+    "venv",
+    "__pycache__",
+]
+
+# Same default line length as Black
+line-length = 88
+
+[tool.ruff.lint]
+# Select rules: Enable Pyflakes (F), pycodestyle (E, W), isort (I), and flake8-bugbear (B)
+select = ["B", "E", "F", "I", "W"]
+
+# Rules to ignore globally across all files
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+# Customise rules for Jupyter Notebooks to avoid frustrating, interactive-coding warnings
+"*.ipynb" = [
+    "E402", # Allow imports anywhere in the notebook (not just at the top of the file)
+    "F401", # Allow unused imports (common when experimenting or building packages)
+    "F811", # Allow re-defining functions/variables in different cells
+]
+
+[tool.ruff.format]
+# Keep formatting style identical to standard code style
+quote-style = "double"
+indent-style = "space"
